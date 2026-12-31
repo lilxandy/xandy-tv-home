@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080,initial-scale=1">
+<title>Xandy TV Home</title>
+<style>
+*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#070b1d;color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{background:#070b1d;background:-webkit-gradient(linear,left top,right bottom,from(#17104a),color-stop(.55,#070b1d),to(#00343d));background:linear-gradient(135deg,#17104a,#070b1d 55%,#00343d)}
+#wrap{position:absolute;left:0;top:0;width:100%;height:100%;padding:42px 64px}
+#top{height:118px;position:relative}
+#logo{font-size:58px;font-weight:bold;letter-spacing:1px}
+#logo span{color:#ffd23f}
+#sub{font-size:24px;color:#cfd6ff;margin-top:4px}
+#clockbox{position:absolute;right:0;top:0;text-align:right}
+#clock{font-size:58px;font-weight:bold}
+#date{font-size:24px;color:#cfd6ff;text-transform:capitalize}
+#hello{font-size:30px;margin:8px 0 24px;color:#fff}
+#grid{width:100%}
+.tile{float:left;width:23%;height:190px;margin:0 2% 26px 0;border-radius:24px;padding:26px;position:relative;border:5px solid transparent;cursor:pointer;opacity:.88}
+.tile:nth-child(4n){margin-right:0}
+.tile .ico{font-size:62px;line-height:70px}
+.tile .name{font-size:34px;font-weight:bold;margin-top:12px}
+.tile .desc{font-size:21px;color:#eef1ff;margin-top:5px}
+.tile.focus{border-color:#fff;opacity:1;-webkit-transform:scale(1.045);transform:scale(1.045);box-shadow:0 0 0 6px #ffd23f,0 18px 45px rgba(0,0,0,.55)}
+.c1{background:#00a8b5}.c2{background:#d90429}.c3{background:#111}.c4{background:#00a8e1}
+.c5{background:#113ccf}.c6{background:#5b2ee5}.c7{background:#e50914}.c8{background:#1db954}
+.c9{background:#ff7a00}.c10{background:#7b2ff7}.c11{background:#008f6b}.c12{background:#243b8f}
+#foot{clear:both;font-size:22px;color:#cfd6ff;padding-top:4px}
+#foot b{color:#ffd23f}
+#credit{position:absolute;right:64px;bottom:30px;font-size:20px;color:#aeb8ee}
+@media(max-width:1300px){#wrap{padding:26px 38px}#logo{font-size:42px}#clock{font-size:42px}.tile{height:150px;padding:18px}.tile .ico{font-size:44px;line-height:50px}.tile .name{font-size:27px}.tile .desc{font-size:17px}#hello{font-size:23px}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="top">
+    <div id="logo">Xandy <span>TV</span> Home</div>
+    <div id="sub">Tu tele, a tu manera ♥</div>
+    <div id="clockbox"><div id="clock">--:--</div><div id="date"></div></div>
+  </div>
+  <div id="hello">¿Qué vemos hoy, pequeño?</div>
+  <div id="grid"></div>
+  <div id="foot">Usa <b>◀ ▲ ▼ ▶</b> para moverte y <b>OK</b> para entrar</div>
+  <div id="credit">Created Xandy ♥</div>
+</div>
+<script>
+// ES5 a proposito: compatible con VIDAA viejo (Hisense 43H6E)
+var APPS=[
+ {n:"Perrito Tv",d:"TV en vivo",i:"🐶",c:"c1",u:"https://sanwychotv.blogspot.com/"},
+ {n:"YouTube",d:"Videos y música",i:"▶️",c:"c2",u:"https://www.youtube.com/tv"},
+ {n:"Netflix",d:"Películas y series",i:"N",c:"c3",u:"https://www.netflix.com/"},
+ {n:"Prime Video",d:"Películas y series",i:"📦",c:"c4",u:"https://www.primevideo.com/"},
+ {n:"Disney+",d:"Disney y Marvel",i:"✨",c:"c5",u:"https://www.disneyplus.com/"},
+ {n:"Max",d:"HBO y más",i:"🎬",c:"c6",u:"https://www.max.com/"},
+ {n:"Pluto TV",d:"Gratis en vivo",i:"🪐",c:"c10",u:"https://pluto.tv/"},
+ {n:"ViX",d:"Gratis en español",i:"📺",c:"c9",u:"https://vix.com/"},
+ {n:"Mercado Play",d:"Gratis",i:"🛒",c:"c11",u:"https://play.mercadolibre.com.mx/"},
+ {n:"Tubi",d:"Películas gratis",i:"🍿",c:"c7",u:"https://tubitv.com/"},
+ {n:"Spotify",d:"Música",i:"🎵",c:"c8",u:"https://open.spotify.com/"},
+ {n:"Nova Guide",d:"Dónde comer rico",i:"⭐",c:"c12",u:"https://novaguidemx.blogspot.com/"}
+];
+var COLS=4,cur=0,tiles=[];
+var grid=document.getElementById("grid");
+for(var k=0;k<APPS.length;k++){
+  var a=APPS[k],t=document.createElement("div");
+  t.className="tile "+a.c;t.setAttribute("data-i",k);
+  t.innerHTML='<div class="ico">'+a.i+'</div><div class="name">'+a.n+'</div><div class="desc">'+a.d+'</div>';
+  t.onclick=(function(idx){return function(){cur=idx;paint();openApp();};})(k);
+  grid.appendChild(t);tiles.push(t);
+}
+function paint(){for(var i=0;i<tiles.length;i++){tiles[i].className=tiles[i].className.replace(/ focus/g,"")+(i===cur?" focus":"");}}
+function openApp(){window.location.href=APPS[cur].u;}
+document.onkeydown=function(e){
+  var code=e.keyCode||e.which;
+  if(code===37&&cur%COLS>0)cur--;
+  else if(code===39&&cur%COLS<COLS-1&&cur<APPS.length-1)cur++;
+  else if(code===38&&cur>=COLS)cur-=COLS;
+  else if(code===40&&cur+COLS<APPS.length)cur+=COLS;
+  else if(code===13){openApp();return false;}
+  else return true;
+  paint();return false;
+};
+function pad(n){return n<10?"0"+n:""+n;}
+function tick(){
+  var d=new Date(),h=d.getHours(),ap=h>=12?"p.m.":"a.m.",h12=h%12;if(h12===0)h12=12;
+  document.getElementById("clock").innerHTML=h12+":"+pad(d.getMinutes())+" "+ap;
+  var dias=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  document.getElementById("date").innerHTML=dias[d.getDay()]+" "+d.getDate()+" de "+meses[d.getMonth()];
+  var sal=h<12?"¡Buenos días":(h<19?"¡Buenas tardes":"¡Buenas noches");
+  document.getElementById("hello").innerHTML=sal+", pequeño! ¿Qué vemos hoy?";
+}
+tick();setInterval(tick,10000);paint();
+</script>
+</body>
+</html>
